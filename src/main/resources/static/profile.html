@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .logout-button {
+    background-color: #ff4d4d;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background 0.3s;
+}
+
+.logout-button:hover {
+    background-color: #cc0000;
+}
+        .ticket-card {
+            background: #fff;
+            border-left: 5px solid #e50914;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .ticket-movie { font-weight: bold; font-size: 1.2rem; }
+        .ticket-seat { color: #555; }
+    </style>
+</head>
+<body>
+<div class="profile-container">
+    <h2>User Profile</h2>
+    <div id="user-info">
+    </div>
+
+    <div id="my-bookings">
+    </div>
+
+    <button onclick="handleLogout()" class="logout-button">Log Out</button>
+</div>
+
+<div class="container">
+    <h1>My Tickets</h1>
+    <a href="index.html">← Back to Movies</a>
+    <div id="bookings-list">
+        <p>Loading your tickets...</p>
+    </div>
+</div>
+
+<script>
+    window.onload = async function() {
+        try {
+            const res = await fetch('/api/seats/my-bookings');
+
+            if (res.status === 401) {
+                alert("Please log in to see your bookings");
+                window.location.href = "auth.html";
+                return;
+            }
+
+            const bookings = await res.json();
+            const list = document.getElementById('bookings-list');
+            list.innerHTML = ''; // Clear loading message
+
+            if (bookings.length === 0) {
+                list.innerHTML = '<p>You haven\'t booked any seats yet!</p>';
+                return;
+            }
+
+            bookings.forEach(ticket => {
+                const card = document.createElement('div');
+                card.className = 'ticket-card';
+                card.innerHTML = `
+                    <div class="ticket-movie">${ticket.movieTitle}</div>
+                    <div class="ticket-seat">Seat: ${ticket.seatId.toUpperCase()}</div>
+                `;
+                list.appendChild(card);
+            });
+        } catch (e) {
+            console.error("Error:", e);
+        }
+    };
+  async function handleLogout() {
+    try {
+
+
+        await fetch('/logout', {
+            method: 'POST',
+
+        });
+
+
+        window.location.href = "index.html";
+
+    } catch (e) {
+        window.location.href = "/logout";
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Selection - Cavea</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <div class="page-header">
+        <a href="index.html" class="back-link">← Back to Movies</a>
+        <div class="movie-header">
+            <h2 id="display-title">Movie Title</h2>
+            <p id="seat-counter">Checking availability...</p>
+        </div>
+    </div>
+
+    <div class="screen-label">⬛ SCREEN ⬛</div>
+
+    <form action="#" method="post">
+        <div class="seats-container">
+            <div class="seat-row">
+                <span class="row-label">A</span>
+                <input type="checkbox" id="a1" class="seat-checkbox"><label for="a1">1</label>
+                <input type="checkbox" id="a2" class="seat-checkbox"><label for="a2">2</label>
+                <div class="seat taken" data-hardcoded="true">3</div>
+                <input type="checkbox" id="a4" class="seat-checkbox"><label for="a4">4</label>
+                <input type="checkbox" id="a5" class="seat-checkbox"><label for="a5">5</label>
+                <div class="seat taken" data-hardcoded="true">6</div>
+                <input type="checkbox" id="a7" class="seat-checkbox"><label for="a7">7</label>
+                <input type="checkbox" id="a8" class="seat-checkbox"><label for="a8">8</label>
+            </div>
+            <div class="seat-row">
+                <span class="row-label">B</span>
+                <input type="checkbox" id="b1" class="seat-checkbox"><label for="b1">1</label>
+                <input type="checkbox" id="b2" class="seat-checkbox"><label for="b2">2</label>
+                <input type="checkbox" id="b3" class="seat-checkbox"><label for="b3">3</label>
+                <div class="seat taken" data-hardcoded="true">4</div>
+                <div class="seat taken" data-hardcoded="true">5</div>
+                <input type="checkbox" id="b6" class="seat-checkbox"><label for="b6">6</label>
+                <input type="checkbox" id="b7" class="seat-checkbox"><label for="b7">7</label>
+                <input type="checkbox" id="b8" class="seat-checkbox"><label for="b8">8</label>
+                <input type="checkbox" id="b9" class="seat-checkbox"><label for="b9">9</label>
+                <input type="checkbox" id="b10" class="seat-checkbox"><label for="b10">10</label>
+            </div>
+            <div class="seat-row">
+                <span class="row-label">C</span>
+                <input type="checkbox" id="c1" class="seat-checkbox"><label for="c1">1</label>
+                <div class="seat taken" data-hardcoded="true">2</div>
+                <input type="checkbox" id="c3" class="seat-checkbox"><label for="c3">3</label>
+                <input type="checkbox" id="c4" class="seat-checkbox"><label for="c4">4</label>
+                <input type="checkbox" id="c5" class="seat-checkbox"><label for="c5">5</label>
+                <input type="checkbox" id="c6" class="seat-checkbox"><label for="c6">6</label>
+                <input type="checkbox" id="c7" class="seat-checkbox"><label for="c7">7</label>
+                <div class="seat taken" data-hardcoded="true">8</div>
+                <input type="checkbox" id="c9" class="seat-checkbox"><label for="c9">9</label>
+                <input type="checkbox" id="c10" class="seat-checkbox"><label for="c10">10</label>
+            </div>
+            <div class="seat-row">
+                <span class="row-label">D</span>
+                <input type="checkbox" id="d1" class="seat-checkbox"><label for="d1">1</label>
+                <input type="checkbox" id="d2" class="seat-checkbox"><label for="d2">2</label>
+                <input type="checkbox" id="d3" class="seat-checkbox"><label for="d3">3</label>
+                <input type="checkbox" id="d4" class="seat-checkbox"><label for="d4">4</label>
+                <div class="seat taken" data-hardcoded="true">5</div>
+                <div class="seat taken" data-hardcoded="true">6</div>
+                <div class="seat taken" data-hardcoded="true">7</div>
+                <input type="checkbox" id="d8" class="seat-checkbox"><label for="d8">8</label>
+                <input type="checkbox" id="d9" class="seat-checkbox"><label for="d9">9</label>
+                <input type="checkbox" id="d10" class="seat-checkbox"><label for="d10">10</label>
+                <input type="checkbox" id="d11" class="seat-checkbox"><label for="d11">11</label>
+                <input type="checkbox" id="d12" class="seat-checkbox"><label for="d12">12</label>
+            </div>
+
+            <div class="booking-actions">
+                <button class="confirm-booking" type="button" onclick="bookSelectedSeats()">Confirm Selection</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+
+    const CURRENT_MOVIE = "Blade Runner 2049";
+const TOTAL_CAPACITY = 40;
+
+
+    document.getElementById('display-title').innerText = CURRENT_MOVIE;
+
+    window.onload = async function() {
+        try {
+            const res = await fetch(`/api/seats/all?movieTitle=${encodeURIComponent(CURRENT_MOVIE)}`);
+            const bookedSeats = await res.json();
+            let takenCount = document.querySelectorAll('.seat.taken').length;
+
+            bookedSeats.forEach(seat => {
+                const seatId = seat.seatId.toLowerCase();
+                const checkbox = document.getElementById(seatId);
+                const label = document.querySelector(`label[for="${seatId}"]`);
+                if (checkbox && !checkbox.disabled) { checkbox.disabled = true; takenCount++; }
+                if (label) {
+                    label.style.background = '#ff4d4d';
+                    label.style.pointerEvents = 'none';
+                }
+            });
+
+            const available = TOTAL_CAPACITY - takenCount;
+            const counterLabel = document.getElementById('seat-counter');
+            if (available <= 0) {
+                counterLabel.innerHTML = "<span style='color:red; font-weight:bold;'>SOLD OUT</span>";
+                const btn = document.querySelector('.confirm-booking');
+                btn.innerText = "SOLD OUT";
+                btn.disabled = true;
+                btn.style.background = "#555";
+            } else {
+                counterLabel.innerText = `${available} Seats Available • ${SHOW_TIME}`;
+            }
+        } catch (e) { console.error("Load error:", e); }
+    };
+
+    async function bookSelectedSeats() {
+    const selected = document.querySelectorAll('input[type="checkbox"]:checked');
+    if (selected.length === 0) return alert("Select a seat!");
+
+    try {
+        for (const el of selected) {
+            const res = await fetch(`/api/seats/book?seatId=${el.id}&movieTitle=${encodeURIComponent(CURRENT_MOVIE)}`, {
+                method: 'POST'
+            });
+
+
+            if (res.status === 401) {
+                alert("You must be logged in to book seats!");
+                window.location.href = "auth.html";
+                return; // Stop the loop
+            }
+
+
+            if (!res.ok) {
+                const errorText = await res.text();
+                throw new Error(errorText || "Booking failed");
+            }
+        }
+
+
+        alert("Success! Your seats are reserved.");
+        location.reload();
+
+    } catch (e) {
+        console.error(e);
+        alert("Error: " + e.message);
+    }
+}
+</script>
+</body>
+</html>

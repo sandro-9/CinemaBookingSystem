@@ -1,0 +1,606 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --noir-black: #0a0a0a;
+    --deep-charcoal: #1a1a1a;
+    --cinema-gold: #d4af37;
+    --vintage-gold: #b8941f;
+    --soft-cream: #f5f0e8;
+    --accent-red: #c41e3a;
+    --subtle-gray: #404040;
+    --seat-available: #2ecc71;
+    --seat-taken: #e74c3c;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--noir-black);
+    color: var(--soft-cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+.logo {
+    display: block;
+    margin: 0 auto 24px auto;
+    width: 150px;
+    height: auto;
+    animation: fadeInDown 1s ease-out;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(212, 175, 55, 0.02);
+    pointer-events: none;
+    z-index: 0;
+}
+.navbar {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 40px;
+        background-color: #1a1a1a; /* Dark sleek bar */
+        color: white;
+        box-sizing: border-box;
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #e50914; /* Netflix-style Red */
+    }
+
+    .user-icon-link {
+        text-decoration: none;
+        color: white;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #333;
+        padding: 8px 18px;
+        border-radius: 30px;
+        transition: 0.3s ease;
+    }
+
+    .user-icon-link:hover {
+        background: #e50914; /* Turns red when you hover over it */
+    }
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+}
+
+header {
+    padding: 48px 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    margin-bottom: 64px;
+    animation: fadeInDown 1s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--cinema-gold);
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 20px;
+    color: var(--cinema-gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.movie-card {
+    background: var(--deep-charcoal);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    animation: fadeInUp 0.8s ease-out backwards;
+}
+
+.movie-card:nth-child(1) { animation-delay: 0.1s; }
+.movie-card:nth-child(2) { animation-delay: 0.2s; }
+.movie-card:nth-child(3) { animation-delay: 0.3s; }
+.movie-card:nth-child(4) { animation-delay: 0.4s; }
+.movie-card:nth-child(5) { animation-delay: 0.5s; }
+.movie-card:nth-child(6) { animation-delay: 0.6s; }
+.movie-card:nth-child(7) { animation-delay: 0.7s; }
+.movie-card:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cinema-gold);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 420px;
+    background: var(--subtle-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+.seats-left-badge {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-top: 5px;
+            display: block;
+        }
+        .book-button.disabled {
+            background-color: #555 !important;
+            color: #aaa !important;
+            cursor: not-allowed;
+            pointer-events: none;
+            text-decoration: none;
+        }
+        .availability.unavailable .availability-dot {
+            background-color: #ff4d4d !important;
+        }
+.FirstMoviefoto{
+    width: 100%;
+    height: 100%;
+}
+.movie-poster::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.3);
+}
+
+.movie-info {
+    padding: 28px;
+}
+
+.movie-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--soft-cream);
+}
+
+.movie-details {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 19px;
+    font-size: 16px;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.detail-label {
+    color: var(--cinema-gold);
+    font-weight: 600;
+    min-width: 90px;
+}
+
+.detail-value {
+    color: var(--soft-cream);
+    opacity: 0.9;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.availability.available {
+    background: rgba(46, 204, 113, 0.15);
+    color: var(--seat-available);
+    border: 1px solid var(--seat-available);
+}
+
+.availability.unavailable {
+    background: rgba(231, 76, 60, 0.15);
+    color: var(--seat-taken);
+    border: 1px solid var(--seat-taken);
+}
+
+.availability-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.availability.available .availability-dot {
+    background: var(--seat-available);
+}
+
+.availability.unavailable .availability-dot {
+    background: var(--seat-taken);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.book-button {
+    width: 100%;
+    padding: 16px;
+    background: var(--cinema-gold);
+    color: var(--noir-black);
+    border: none;
+    border-radius: 6px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.book-button:hover {
+    background: var(--vintage-gold);
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+}
+
+.book-button.disabled {
+    background: var(--subtle-gray);
+    cursor: not-allowed;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Seats Page Styles */
+.page-header {
+    padding: 32px 0;
+    margin-bottom: 48px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cinema-gold);
+    text-decoration: none;
+    font-size: 17px;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    color: var(--soft-cream);
+    transform: translateX(-5px);
+}
+
+.movie-header {
+    text-align: center;
+}
+
+.movie-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--cinema-gold);
+    margin-bottom: 8px;
+}
+
+.movie-header p {
+    color: var(--soft-cream);
+    opacity: 0.8;
+    font-size: 19px;
+}
+
+.screen-label {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--cinema-gold);
+    margin-bottom: 32px;
+    padding: 19px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 8px 8px 0 0;
+    border-bottom: 2px solid var(--cinema-gold);
+}
+
+.seats-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+    padding: 40px;
+    background: rgba(26, 26, 26, 0.5);
+    border-radius: 8px;
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    align-items: center;
+}
+
+.row-label {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--cinema-gold);
+    min-width: 30px;
+    font-size: 17px;
+}
+
+.seat {
+    width: 45px;
+    height: 45px;
+    border-radius: 8px 8px 2px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.seat::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: currentColor;
+    border-radius: 2px 2px 0 0;
+}
+
+.seat.available {
+    background: var(--seat-available);
+    color: white;
+    border: 2px solid var(--seat-available);
+}
+
+.seat.taken {
+    background: var(--seat-taken);
+    color: white;
+    border: 2px solid var(--seat-taken);
+    opacity: 0.7;
+}
+
+/* Using CSS checkboxes for seat selection without JavaScript */
+input[type="checkbox"].seat-checkbox {
+    display: none;
+}
+
+input[type="checkbox"].seat-checkbox + label {
+    width: 45px;
+    height: 45px;
+    border-radius: 8px 8px 2px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: var(--seat-available);
+    color: white;
+    border: 2px solid var(--seat-available);
+}
+
+input[type="checkbox"].seat-checkbox + label::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: currentColor;
+    border-radius: 2px 2px 0 0;
+}
+
+input[type="checkbox"].seat-checkbox + label:hover {
+    background: #27ae60;
+    transform: scale(1.15) translateY(-3px);
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.5);
+}
+
+input[type="checkbox"].seat-checkbox:checked + label {
+    background: var(--cinema-gold);
+    color: var(--noir-black);
+    border: 2px solid var(--cinema-gold);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 32px;
+    padding: 24px;
+    background: rgba(10, 10, 10, 0.4);
+    border-radius: 8px;
+    margin-bottom: 32px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+}
+
+.legend-seat {
+    width: 35px;
+    height: 35px;
+    border-radius: 6px 6px 2px 2px;
+    position: relative;
+}
+
+.legend-seat::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: currentColor;
+    border-radius: 2px 2px 0 0;
+}
+
+.legend-seat.available {
+    background: var(--seat-available);
+    border: 2px solid var(--seat-available);
+}
+
+.legend-seat.taken {
+    background: var(--seat-taken);
+    border: 2px solid var(--seat-taken);
+}
+
+.legend-seat.selected {
+    background: var(--cinema-gold);
+    border: 2px solid var(--cinema-gold);
+}
+
+.booking-actions {
+    text-align: center;
+    padding: 32px;
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid var(--cinema-gold);
+    border-radius: 8px;
+}
+
+.confirm-booking {
+    padding: 16px 48px;
+    background: var(--cinema-gold);
+    color: var(--noir-black);
+    border: none;
+    border-radius: 6px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.confirm-booking:hover {
+    background: var(--vintage-gold);
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 48px;
+    }
+
+    .movies-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-header h2 {
+        font-size: 32px;
+    }
+
+    .seat-row {
+        gap: 8px;
+    }
+
+    input[type="checkbox"].seat-checkbox + label,
+    .seat {
+        width: 35px;
+        height: 35px;
+        font-size: 12px;
+    }
+
+    .legend {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .seats-container {
+        padding: 24px;
+    }
+}
+
+/* This is what JavaScript will apply to seats that are saved in the database */
+.seat.is-booked,
+input[type="checkbox"].seat-checkbox:disabled + label {
+    background: var(--seat-taken) !important;
+    border-color: var(--seat-taken) !important;
+    color: white !important;
+    cursor: not-allowed;
+    opacity: 0.8;
+    pointer-events: none; /* Stops people from clicking it again */
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - MoviePass</title>
+    <style>
+        body { font-family: Arial; background: #000; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .auth-container { background: #1a1a1a; padding: 40px; border-radius: 10px; width: 350px; border: 1px solid #444; }
+        h2 { text-align: center; color: #e50914; }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #333; border: 1px solid #444; color: white; border-radius: 5px; box-sizing: border-box; }
+        .auth-btn { width: 100%; padding: 12px; background: #e50914; color: white; border: none; cursor: pointer; font-weight: bold; }
+        .link { text-align: center; margin-top: 15px; font-size: 13px; }
+        .link a { color: #e50914; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="auth-container">
+    <h2>Create Account</h2>
+    <form action="/api/auth/signup" method="POST">
+        <label>Username</label>
+        <input type="text" name="username" required> <label>Password</label>
+        <input type="password" name="password" required> <button type="submit" class="auth-btn">Register</button>
+    </form>
+    <p>Already have a profile? <a href="/auth.html">Log in here</a></p>
+
+</div>
+</body>
+</html>

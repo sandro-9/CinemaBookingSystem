@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cavea - Book Your Experience</title>
+    <link rel="icon" type="image/png" href="https://scontent.xx.fbcdn.net/v/t1.15752-9/634896760_1459363908891443_2252638913286381679_n.png?_nc_cat=107&ccb=1-7&_nc_sid=9f807c&_nc_ohc=8qwRFLxOqLAQ7kNvwFIqA8F&oe=69B6B296">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="nav-links">
+        <a href="auth.html" id="login-link" class="user-icon-link">👤 Login / Sign Up</a>
+        <a href="profile.html" id="profile-link" class="user-icon-link" style="display: none;">👤 My Bookings</a>
+    </div>
+</div>
+
+<div class="container">
+    <header>
+        <img src="https://scontent-fra5-1.xx.fbcdn.net/v/t1.15752-9/627739256_776683338822208_6681913674942122098_n.png?stp=dst-png_s960x960&_nc_cat=102&ccb=1-7&_nc_sid=9f807c&_nc_ohc=-w6SoTSDowIQ7kNvwHLxP_C&_nc_oc=AdkIScxxgvYC7zNwRWOYs7PcaKDUugqjEKCP8XpADe_eNU7t1V03zE6qMsiBdv4YV5U&_nc_zt=23&_nc_ht=scontent-fra5-1.xx&oh=03_Q7cD4gG_6zYMQRNuz1hsAxQ3Aoa7BfvekMvD4B-IQZZVKemW6w&oe=69B69534" alt="CAVEA Cinema Logo" class="logo">        <h1>Cavea</h1>
+        <p class="subtitle">Now Showing</p>
+    </header>
+
+    <div class="movies-grid">
+        <div class="movie-card" data-title="The Grand Budapest">
+            <div class="movie-poster"><img src="https://budapest-travel-tips.com/wp-content/uploads/2019/05/Grand_Budapest_Hotel_film.jpg" alt="Grand Budapest"></div>
+            <div class="movie-info">
+                <h3 class="movie-title">The Grand Budapest</h3>
+                <div class="movie-details">
+                    <div class="detail-row"><span class="detail-label">Status:</span>
+                        <span class="availability available"><span class="availability-dot"></span> <span class="status-text">Available</span></span>
+                    </div>
+                    <span class="seats-left-badge"></span>
+                </div>
+                <a href="seats1.html" class="book-button">Order Seats</a>
+            </div>
+        </div>
+
+        <div class="movie-card" data-title="Midnight in Paris">
+            <div class="movie-poster"><img src="https://spoilertown.com/wp-content/uploads/2025/08/midnight-in-paris-2011.webp" alt="Midnight in Paris"></div>
+            <div class="movie-info">
+                <h3 class="movie-title">Midnight in Paris</h3>
+                <div class="movie-details">
+                    <div class="detail-row"><span class="detail-label">Status:</span>
+                        <span class="availability available"><span class="availability-dot"></span> <span class="status-text">Available</span></span>
+                    </div>
+                    <span class="seats-left-badge"></span>
+                </div>
+                <a href="seats2.html" class="book-button">Order Seats</a>
+            </div>
+        </div>
+
+        <div class="movie-card" data-title="The Godfather">
+            <div class="movie-poster"><img src="https://static.posters.cz/image/750/106943.jpg" alt="The Godfather"></div>
+            <div class="movie-info">
+                <h3 class="movie-title">The Godfather</h3>
+                <div class="movie-details">
+                    <div class="detail-row"><span class="detail-label">Status:</span>
+                        <span class="availability unavailable"><span class="availability-dot"></span> <span class="status-text">Sold Out</span></span>
+                    </div>
+                    <span class="seats-left-badge">Full House</span>
+                </div>
+                <a class="book-button disabled">SOLD OUT</a>
+            </div>
+        </div>
+
+        <div class="movie-card" data-title="La La Land">
+            <div class="movie-poster"><img src="https://m.media-amazon.com/images/S/pv-target-images/471e6869421b838a5b85758aef1b33ad9fff94b714d46f5c9d61a4da0b20407e._SX342_.jpg" alt="La La Land"></div>
+            <div class="movie-info">
+                <h3 class="movie-title">La La Land</h3>
+                <div class="movie-details">
+                    <div class="detail-row"><span class="detail-label">Status:</span>
+                        <span class="availability available"><span class="availability-dot"></span> <span class="status-text">Available</span></span>
+                    </div>
+                    <span class="seats-left-badge"></span>
+                </div>
+                <a href="seats4.html" class="book-button">Order Seats</a>
+            </div>
+        </div>
+
+        <div class="movie-card" data-title="Amélie">
+            <div class="movie-poster"><img src="https://imusic.b-cdn.net/images/item/original/107/5712192003107.jpg?2015-amelie-2-film-dvd&class=scaled&v=1445866792" alt="Amélie"></div>
+            <div class="movie-info">
+                <h3 class="movie-title">Amélie</h3>
+                <div class="movie-details">
+                    <div class="detail-row"><span class="detail-label">Status:</span>
+                        <span class="availability available"><span class="availability-dot"></span> <span class="status-text">Available</span></span>
+                    </div>
+                    <span class="seats-left-badge"></span>
+                </div>
+                <a href="seats5.html" class="book-button">Order Seats</a>
+            </div>
+        </div>
+
+        <div class="movie-card" data-title="Inception">
+            <div class="movie-poster"><img src="https://images.moviesanywhere.com/828288e8eff24b4e7851f6404ec98b67/ed5440ea-03ce-4038-8538-10845b0c7d82.jpg?h=375&resize=fit&w=250" alt="Inception"></div>
+            <div class="movie-info">
+                <h3 class="movie-title">Inception</h3>
+                <div class="movie-details">
+                    <div class="detail-row"><span class="detail-label">Status:</span>
+                        <span class="availability available"><span class="availability-dot"></span> <span class="status-text">Available</span></span>
+                    </div>
+                    <span class="seats-left-badge"></span>
+                </div>
+                <a href="seats6.html" class="book-button">Order Seats</a>
+            </div>
+        </div>
+
+        <div class="movie-card" data-title="Cinema Paradiso">
+            <div class="movie-poster"><img src="https://filmkunstkinos.de/wp-content/uploads/2020/05/19281019.jpg-r_1920_1080-f_jpg-q_x-xxyxx-254x360.jpg" alt="Cinema Paradiso"></div>
+            <div class="movie-info">
+                <h3 class="movie-title">Cinema Paradiso</h3>
+                <div class="movie-details">
+                    <div class="detail-row"><span class="detail-label">Status:</span>
+                        <span class="availability unavailable"><span class="availability-dot"></span> <span class="status-text">Sold Out</span></span>
+                    </div>
+                    <span class="seats-left-badge">Full House</span>
+                </div>
+                <a class="book-button disabled">SOLD OUT</a>
+            </div>
+        </div>
+
+        <div class="movie-card" data-title="Blade Runner 2049">
+            <div class="movie-poster"><img src="https://upload.wikimedia.org/wikipedia/en/9/9b/Blade_Runner_2049_poster.png" alt="Blade Runner 2049"></div>
+            <div class="movie-info">
+                <h3 class="movie-title">Blade Runner 2049</h3>
+                <div class="movie-details">
+                    <div class="detail-row"><span class="detail-label">Status:</span>
+                        <span class="availability available"><span class="availability-dot"></span> <span class="status-text">Available</span></span>
+                    </div>
+                    <span class="seats-left-badge"></span>
+                </div>
+                <a href="seats8.html" class="book-button">Order Seats</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const TOTAL_CAPACITY = 31;
+
+    async function checkAuth() {
+        try {
+            const res = await fetch('/api/auth/me');
+            const username = await res.text();
+            if (username && username.trim() !== "") {
+                document.getElementById('login-link').style.display = 'none';
+                const pLink = document.getElementById('profile-link');
+                pLink.style.display = 'block';
+                pLink.innerHTML = `👤 ${username}`;
+            }
+        } catch (e) { console.error("Auth error"); }
+    }
+
+    async function updateMovieStatuses() {
+        const cards = document.querySelectorAll('.movie-card');
+
+        for (const card of cards) {
+            // SKIP movies that are already Sold Out in HTML (Godfather & Paradiso)
+            const btn = card.querySelector('.book-button');
+            if (btn.classList.contains('disabled')) continue;
+
+            const title = card.getAttribute('data-title');
+            try {
+                const response = await fetch(`/api/seats/all?movieTitle=${encodeURIComponent(title)}`);
+                if (!response.ok) continue;
+
+                const bookedSeats = await response.json();
+                const remaining = TOTAL_CAPACITY - bookedSeats.length;
+
+                const statusDot = card.querySelector('.availability');
+                const statusTxt = card.querySelector('.status-text');
+                const badge = card.querySelector('.seats-left-badge');
+
+                if (badge) badge.innerText = remaining > 0 ? `${remaining} seats left` : "Full House";
+
+                if (remaining <= 0) {
+                    btn.innerText = "SOLD OUT";
+                    btn.classList.add('disabled');
+                    btn.removeAttribute('href');
+                    statusDot.classList.replace('available', 'unavailable');
+                    statusTxt.innerText = "Sold Out";
+                }
+            } catch (err) { console.error("Error updating " + title); }
+        }
+    }
+
+    window.onload = () => {
+        checkAuth();
+        updateMovieStatuses();
+    };
+</script>
+</body>
+</html>
